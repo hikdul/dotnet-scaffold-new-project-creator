@@ -1,0 +1,8 @@
+namespace __P__.Application.Contracts.Identity;
+
+/// <summary>The tenant of the current request (from the JWT).</summary>
+public interface ITenantIdProvider
+{
+    /// <summary>Tenant id, or null when the request has no tenant. Null reads nothing and cannot write tenant data.</summary>
+    Guid? GetTenantId();
+}

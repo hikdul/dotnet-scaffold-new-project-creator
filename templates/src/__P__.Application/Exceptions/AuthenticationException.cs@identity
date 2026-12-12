@@ -1,0 +1,8 @@
+namespace __P__.Application.Exceptions;
+
+/// <summary>Credentials are invalid. Mapped to HTTP 401.</summary>
+public class AuthenticationException : Exception
+{
+    public AuthenticationException(string message)
+        : base(message) { }
+}

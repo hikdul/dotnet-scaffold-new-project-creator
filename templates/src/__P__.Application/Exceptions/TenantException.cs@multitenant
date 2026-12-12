@@ -1,0 +1,8 @@
+namespace __P__.Application.Exceptions;
+
+/// <summary>Multi-tenancy rule broken (e.g. writing tenant data without a tenant). Mapped to HTTP 500.</summary>
+public class TenantException : Exception
+{
+    public TenantException(string message)
+        : base(message) { }
+}

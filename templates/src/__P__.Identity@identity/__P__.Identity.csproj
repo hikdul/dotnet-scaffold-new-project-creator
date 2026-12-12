@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- ASP.NET Identity (own database: __P__IdentityDb), JWT, dynamic permissions.
+       Implements the identity contracts of __P__.Application. -->
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\__P__.Application\__P__.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="__ASPNET_VERSION__" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="__ASPNET_VERSION__" />
+    <!-- Security pin: transitive Microsoft.Bcl.Cryptography 10.0.2 has GHSA-jhxf-6qff-p2jg (high). -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="__EF_VERSION__" />
+<!-- #if SQLSERVER -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="__EF_VERSION__" />
+<!-- #endif -->
+<!-- #if POSTGRES -->
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="__NPGSQL_VERSION__" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="__EF_VERSION__" />
+<!-- #endif -->
+  </ItemGroup>
+
+</Project>

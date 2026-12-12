@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- EF Core (__DB_NAME__): __P__DbContext, repositories, unit of work.
+       Implements the contracts of __P__.Application. -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\__P__.Application\__P__.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+<!-- #if SQLSERVER -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="__EF_VERSION__" />
+    <!-- Security pin: transitive Microsoft.Bcl.Cryptography 10.0.2 has GHSA-jhxf-6qff-p2jg (high). -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="__EF_VERSION__" />
+<!-- #endif -->
+<!-- #if POSTGRES -->
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="__NPGSQL_VERSION__" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="__EF_VERSION__" />
+<!-- #endif -->
+  </ItemGroup>
+
+</Project>

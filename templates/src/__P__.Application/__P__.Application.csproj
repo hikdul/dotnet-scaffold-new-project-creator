@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Use cases (CQRS through MediatorSimple) and the contracts the outer layers implement.
+       Must not reference Persistence, Identity, API, ASP.NET Core or EF Core. -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\__P__.Core\__P__.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" Version="__FLUENTVALIDATION_VERSION__" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="__FLUENTVALIDATION_VERSION__" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="__EF_VERSION__" />
+    <PackageReference Include="Scrutor" Version="__SCRUTOR_VERSION__" />
+  </ItemGroup>
+
+</Project>

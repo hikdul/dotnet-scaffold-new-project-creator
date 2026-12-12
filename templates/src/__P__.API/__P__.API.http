@@ -1,0 +1,18 @@
+@host = https://localhost:7100
+
+### Health
+GET {{host}}/health
+
+# #if IDENTITY
+### Register
+POST {{host}}/account/register
+Content-Type: application/json
+
+{ "email": "admin@example.com", "password": "ChangeMe123!" }
+
+### Login (copy the token into @token)
+POST {{host}}/account/login
+Content-Type: application/json
+
+{ "email": "admin@example.com", "password": "ChangeMe123!" }
+# #endif

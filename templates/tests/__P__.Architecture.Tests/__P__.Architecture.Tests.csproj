@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="MSTest" Version="__MSTEST_VERSION__" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\__P__.Core\__P__.Core.csproj" />
+    <ProjectReference Include="..\..\src\__P__.Application\__P__.Application.csproj" />
+    <ProjectReference Include="..\..\src\__P__.Persistence\__P__.Persistence.csproj" />
+<!-- #if IDENTITY -->
+    <ProjectReference Include="..\..\src\__P__.Identity\__P__.Identity.csproj" />
+<!-- #endif -->
+    <ProjectReference Include="..\..\src\__P__.API\__P__.API.csproj" />
+  </ItemGroup>
+
+</Project>

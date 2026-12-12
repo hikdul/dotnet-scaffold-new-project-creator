@@ -1,0 +1,13 @@
+using __P__.Core.Security;
+
+namespace __P__.Application.Contracts.Repositories;
+
+/// <summary>Reads the dynamic permissions granted to users.</summary>
+public interface IPermissionRepository
+{
+// #if MULTITENANT
+    Task<bool> HasPermission(string userId, Guid tenantId, Permissions permission);
+// #else
+    Task<bool> HasPermission(string userId, Permissions permission);
+// #endif
+}

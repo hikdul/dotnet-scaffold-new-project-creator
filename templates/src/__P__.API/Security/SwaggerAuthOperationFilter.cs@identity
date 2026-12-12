@@ -1,0 +1,38 @@
+using __P__.Identity.Security;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.OpenApi;
+using Swashbuckle.AspNetCore.SwaggerGen;
+
+namespace __P__.API.Security;
+
+/// <summary>Documents in Swagger whether an endpoint is public, needs a login, or needs a permission.</summary>
+public class SwaggerAuthOperationFilter : IOperationFilter
+{
+    public void Apply(OpenApiOperation operation, OperationFilterContext context)
+    {
+        var attributes = context
+            .MethodInfo.GetCustomAttributes(true)
+            .Concat(context.MethodInfo.DeclaringType?.GetCustomAttributes(true) ?? [])
+            .ToList();
+
+        if (attributes.OfType<AllowAnonymousAttribute>().Any())
+        {
+            operation.Security = new List<OpenApiSecurityRequirement>();
+            operation.Description = AppendNote(operation.Description, "Public endpoint (no authentication required).");
+            return;
+        }
+
+        var canDo = attributes.OfType<CanDoAttribute>().FirstOrDefault();
+        operation.Description = AppendNote(
+            operation.Description,
+            canDo is null ? "Requires authentication." : $"Requires permission: {canDo.Permission}."
+        );
+    }
+
+    private static string AppendNote(string? description, string note)
+    {
+        if (string.IsNullOrWhiteSpace(description))
+            return note;
+        return description.Contains(note, StringComparison.Ordinal) ? description : $"{description}\n\n{note}";
+    }
+}

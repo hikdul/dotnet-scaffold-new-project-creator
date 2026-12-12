@@ -1,0 +1,10 @@
+namespace __P__.Core.Common;
+
+/// <summary>
+/// Marks an entity that belongs to one tenant. <see cref="TenantId"/> is assigned
+/// on insert from the current tenant, and every query is filtered by it.
+/// </summary>
+public interface ITenantEntity
+{
+    Guid TenantId { get; set; }
+}

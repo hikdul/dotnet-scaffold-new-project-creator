@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- HTTP layer: controllers, DTOs, middlewares and the composition root (Program.cs). -->
+
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="__SWASHBUCKLE_VERSION__" />
+<!-- #if IDENTITY -->
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="__ASPNET_VERSION__" />
+<!-- #endif -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="__EF_VERSION__">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\__P__.Application\__P__.Application.csproj" />
+    <ProjectReference Include="..\__P__.Persistence\__P__.Persistence.csproj" />
+<!-- #if IDENTITY -->
+    <ProjectReference Include="..\__P__.Identity\__P__.Identity.csproj" />
+<!-- #endif -->
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,13 @@
+namespace __P__.Application.Contracts.Identity;
+
+/// <summary>User accounts (implemented by __P__.Identity with ASP.NET Identity + JWT).</summary>
+public interface IIdentityService
+{
+    /// <summary>Creates the account and returns a token. Throws AppValidationException on invalid data.</summary>
+    Task<AuthToken> Register(string email, string password);
+
+    /// <summary>Returns a token for valid credentials. Throws AuthenticationException otherwise.</summary>
+    Task<AuthToken> Login(string email, string password);
+}
+
+public record AuthToken(string Token, DateTime ExpiresAt);

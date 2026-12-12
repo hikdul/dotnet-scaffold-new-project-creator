@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Reserved for future external integrations (email, storage, queues...).
+       Empty on purpose: today the infrastructure lives in __P__.Persistence
+       (and __P__.Identity when present). -->
+
+</Project>

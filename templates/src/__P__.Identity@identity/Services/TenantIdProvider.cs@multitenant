@@ -1,0 +1,22 @@
+using __P__.Application.Contracts.Identity;
+using __P__.Identity.Security;
+using Microsoft.AspNetCore.Http;
+
+namespace __P__.Identity.Services;
+
+/// <summary>Reads the tenant from the JWT claim <see cref="AppClaimTypes.TenantId"/>.</summary>
+public class TenantIdProvider : ITenantIdProvider
+{
+    private readonly IHttpContextAccessor httpContextAccessor;
+
+    public TenantIdProvider(IHttpContextAccessor httpContextAccessor)
+    {
+        this.httpContextAccessor = httpContextAccessor;
+    }
+
+    public Guid? GetTenantId()
+    {
+        var value = httpContextAccessor.HttpContext?.User.FindFirst(AppClaimTypes.TenantId)?.Value;
+        return Guid.TryParse(value, out var tenantId) && tenantId != Guid.Empty ? tenantId : null;
+    }
+}

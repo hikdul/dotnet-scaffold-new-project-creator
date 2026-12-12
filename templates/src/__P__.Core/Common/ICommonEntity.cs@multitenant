@@ -1,0 +1,10 @@
+namespace __P__.Core.Common;
+
+/// <summary>
+/// Marks an entity that is shared by every tenant on purpose (no tenant filter).
+/// Use it to document the decision; an entity must be either
+/// <see cref="ITenantEntity"/> or <see cref="ICommonEntity"/>.
+/// </summary>
+public interface ICommonEntity
+{
+}
